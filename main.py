@@ -1,21 +1,20 @@
-"""Toddler's One-Line Negotiation — @naakent entry, polish wave.
+"""Toddler's One-Line Negotiation — entry by @naakent.
 
-Writes exactly one line (gate: 1-120 characters) to /output/entry.txt.
-The negotiator concedes the short story, then reopens the deal on
-delivery speed: the long voice.
+Writes one line to /output/entry.txt. The toddler's counter-offer:
+if the story runs backwards, bedtime must be getting further away.
 """
 
 import os
 
-LINE = "One more story, but the short one — read it in the long voice."
+LINE = "Read the book backwards so bedtime gets further away."
 
 
 def main() -> None:
-    # Gate self-check: one spoken line, 1-120 characters, no padding.
+    # Gate self-check: UTF-8 text of 1-120 characters, truly one line.
     assert 1 <= len(LINE) <= 120, len(LINE)
     assert "\n" not in LINE and LINE.strip() == LINE
-    # One sentence only: the concession and the counter-offer share it,
-    # and the twist ("the long voice") lands on the final words.
+    # One spoken sentence; the twist ("further away") ends the line,
+    # with no second line and no padding after the joke lands.
     assert LINE.endswith(".") and LINE.count(".") == 1
     out_dir = "/output" if os.path.isdir("/output") or os.access("/", os.W_OK) else "."
     os.makedirs(out_dir, exist_ok=True)
